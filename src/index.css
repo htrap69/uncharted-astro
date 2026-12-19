@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-obsidian-900 text-silver-300 font-sans;
+  }
+  ::selection {
+    @apply bg-gold-500/30 text-gold-300;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-white/[0.06] bg-obsidian-800/80 shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset];
+  }
+  .card-hover {
+    @apply transition-colors duration-200 hover:border-gold-500/25;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium tracking-wide;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold text-obsidian-900 transition hover:bg-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm font-medium text-silver-400 transition hover:border-gold-500/40 hover:text-gold-300;
+  }
+  .input {
+    @apply w-full rounded-lg border border-white/10 bg-obsidian-900/70 px-3 py-2 text-sm text-silver-300 placeholder:text-slateX-400/60 outline-none transition focus:border-gold-500/50 focus:ring-1 focus:ring-gold-500/30;
+  }
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-slateX-400;
+  }
+  .mono-num {
+    @apply font-mono text-[12px] tabular-nums;
+  }
+  .gold-gradient-text {
+    @apply bg-gradient-to-r from-gold-300 via-gold-500 to-gold-400 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 175, 55, 0.25) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.25);
+    border-radius: 999px;
+  }
+  .shimmer-gold {
+    background: linear-gradient(90deg, rgba(212,175,55,0.05) 0%, rgba(212,175,55,0.18) 50%, rgba(212,175,55,0.05) 100%);
+    background-size: 200% 100%;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
